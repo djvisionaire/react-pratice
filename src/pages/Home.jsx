@@ -20,6 +20,7 @@ const Home = () => {
   <div className="row">
     <div className="user-list">
         {users.map((user) => {
+          return (
       <div className="user" key={user.id} onClick={() => navigate(`${user.id}`)}>
         <div className="user-card">
           <div className="user-card__container">
@@ -37,7 +38,7 @@ const Home = () => {
           </div>
         </div>
       </div>
-      })}
+      )})}
     </div>
   </div>
 </div>

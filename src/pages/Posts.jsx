@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const Posts = () => {
@@ -15,7 +15,7 @@ const Posts = () => {
 
     async function fetchPosts(userId) {
         setLoading(true)
-        const { data } = await axios.get(`https://jsonplaceholder.typicode.com/posts/?userid=${userId || id}`);
+        const { data } = await axios.get(`https://jsonplaceholder.typicode.com/posts/?userId=${userId || id}`);
         setPost(data);
         setLoading(false)
     }
@@ -27,9 +27,9 @@ const Posts = () => {
     }
 
     useEffect(() => {
-        
-        fetchPosts();
-    })
+    fetchPosts();
+    }, [])
+
     return (
         <>
   <div className="post__search">
